@@ -1,9 +1,17 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { HiExternalLink, HiCode } from "react-icons/hi"
+import { motion } from "framer-motion";
+import { HiExternalLink, HiCode } from "react-icons/hi";
 
-const ProjectCard = ({ title, description, image, technologies, liveUrl, codeUrl, featured }) => {
+const ProjectCard = ({
+  title,
+  description,
+  image,
+  technologies,
+  liveUrl,
+  codeUrl,
+  featured,
+}) => {
   return (
     <motion.div
       whileHover={{ y: -10, rotateY: 5 }}
@@ -60,7 +68,10 @@ const ProjectCard = ({ title, description, image, technologies, liveUrl, codeUrl
         {/* Technologies */}
         <div className="flex flex-wrap gap-2 mb-4">
           {technologies.map((tech) => (
-            <span key={tech} className="px-3 py-1 bg-accent text-accent-foreground text-xs font-medium rounded-full">
+            <span
+              key={tech}
+              className="px-3 py-1 bg-accent text-accent-foreground text-xs font-medium rounded-full"
+            >
               {tech}
             </span>
           ))}
@@ -92,7 +103,7 @@ const ProjectCard = ({ title, description, image, technologies, liveUrl, codeUrl
       {/* Decorative elements */}
       <div className="absolute -top-2 -right-2 w-20 h-20 bg-gradient-to-br from-primary-400/20 to-secondary-400/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     </motion.div>
-  )
-}
+  );
+};
 
-export default ProjectCard
+export default ProjectCard;

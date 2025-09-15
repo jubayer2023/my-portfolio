@@ -47,7 +47,7 @@ const Navbar = () => {
             >
               <div className="w-14 h-10 bg-gradient-to-br from-slate-800 to-slate-900 dark:from-white dark:to-slate-100 rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-white dark:text-slate-900 font-bold text-xs">
-                  {"</DEV.>"}
+                  {"</DEV>"}
                 </span>
               </div>
             </motion.div>

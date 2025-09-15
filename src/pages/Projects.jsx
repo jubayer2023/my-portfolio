@@ -1,66 +1,79 @@
 import ProjectCard from "../components/sections/ProjectCard";
-import { Heading } from "../components/ui/Typography";
-
+import { motion } from "framer-motion";
+import limonsDataImage from "../../src/assets/limons data.png";
+import bengaliPlaterImage from "../../src/assets/bengali plater.png";
+import bloodDonationImage from "../../src/assets/blood donation2.png";
 const allProjects = [
   {
-    title: "E-Commerce Platform",
+    title: "Blood Donation Site",
     description:
-      "Full-stack MERN application with user authentication, payment integration, and admin dashboard. Features include product management, shopping cart, order tracking, and responsive design.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "Node.js", "MongoDB", "Express", "Stripe", "JWT"],
-    liveUrl: "https://ecommerce-demo.vercel.app",
-    codeUrl: "https://github.com/username/ecommerce-platform",
+      "A full-stack blood donation management system where users can register as donors, request blood, and manage donations. Includes authentication, secure backend, responsive design, and Firebase hosting.",
+    image: bloodDonationImage, // replace with your project screenshot
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    liveUrl: "https://blood-donation-site-6f47a.web.app",
+    codeUrl: "https://github.com/jubayer2023/blood-donation-site-client",
     featured: true,
   },
   {
-    title: "Task Management App",
+    title: "Bengali Platter",
     description:
-      "Collaborative project management tool with real-time updates, drag-and-drop functionality, team collaboration features, and progress tracking.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "Firebase", "Tailwind CSS", "React DnD"],
-    liveUrl: "https://taskmanager-demo.vercel.app",
-    codeUrl: "https://github.com/username/task-manager",
+      "A full-stack restaurant management application where users can explore traditional Bengali dishes, order food, and manage their accounts. Includes authentication, CRUD operations with JWT, secure backend, and Firebase hosting.",
+    image: bengaliPlaterImage, // replace with a screenshot of your project
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+    ],
+    liveUrl: "https://assignment-11-41e91.web.app",
+    codeUrl: "https://github.com/jubayer2023/bengali-platter-client",
     featured: true,
   },
   {
-    title: "Weather Dashboard",
+    title: "Limon's Data Mastery",
     description:
-      "Interactive weather application with location-based forecasts, weather maps, historical data, and personalized weather alerts.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "OpenWeather API", "Chart.js", "CSS3"],
-    liveUrl: "https://weather-dashboard-demo.vercel.app",
-    codeUrl: "https://github.com/username/weather-dashboard",
-    featured: false,
-  },
-  {
-    title: "Social Media Dashboard",
-    description:
-      "Analytics dashboard for social media management with data visualization, post scheduling, engagement metrics, and multi-platform integration.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "Node.js", "D3.js", "MongoDB", "Express"],
-    liveUrl: "https://social-dashboard-demo.vercel.app",
-    codeUrl: "https://github.com/username/social-dashboard",
+      "A full-stack educational and template marketplace platform designed for data professionals. Admins and operators can manage blogs, posts, templates, and Excel course files, while general users can purchase templates, explore courses, and provide feedback. Features include a role-based dashboard, secure payments with Stripe & SSLCommerz sandbox, and seamless file handling for data-related learning.",
+    image: limonsDataImage, // replace with screenshot
+    technologies: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "SSLCommerz",
+      "Firebase",
+    ],
+    liveUrl: "https://limon-sdatamastery.web.app/template",
+    codeUrl: "https://github.com/jubayer2023/limon-s-data-mastery",
     featured: true,
   },
   {
-    title: "Recipe Finder App",
+    title: "BrandShop",
     description:
-      "Recipe discovery platform with ingredient-based search, nutritional information, meal planning, and user recipe collections.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "Spoonacular API", "Firebase", "Tailwind CSS"],
-    liveUrl: "https://recipe-finder-demo.vercel.app",
-    codeUrl: "https://github.com/username/recipe-finder",
-    featured: false,
-  },
-  {
-    title: "Fitness Tracker",
-    description:
-      "Personal fitness tracking application with workout logging, progress visualization, goal setting, and social features for motivation.",
-    image: "/placeholder.svg?height=300&width=500",
-    technologies: ["React", "Node.js", "MongoDB", "Chart.js", "Express"],
-    liveUrl: "https://fitness-tracker-demo.vercel.app",
-    codeUrl: "https://github.com/username/fitness-tracker",
-    featured: false,
+      "A full-stack brand shop web application where users can explore products, register/login with Firebase authentication, and add or manage items securely. Features include private routes, CRUD operations with MongoDB, and deployment on Firebase (client) and Vercel (server).",
+    image: "/placeholder.svg?height=300&width=500", // replace with your project screenshot
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    liveUrl: "https://brandshop-auth-project.web.app/addProduct",
+    codeUrl: "https://github.com/jubayer2023/assignment-10-client",
+    featured: true,
   },
 ];
 
@@ -70,12 +83,18 @@ function Projects() {
       {/* Hero Section */}
       <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8" data-aos="fade-up">
         <div className="max-w-7xl mx-auto text-center">
-          <Heading
-            level={1}
-            className="mb-6 bg-gradient-to-r from-slate-700 via-slate-900/30 to-amber-800  dark:bg-gradient-to-r dark:from-primary dark:via-secondary dark:to-accent bg-clip-text text-transparent "
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-5xl md:text-7xl font-serif font-bold text-foreground mb-8 leading-tight"
           >
-            My Projects
-          </Heading>
+            My{" "}
+            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-gradient">
+              Projects
+            </span>
+          </motion.h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             A collection of projects showcasing my skills in MERN stack
             development, from full-stack applications to interactive user

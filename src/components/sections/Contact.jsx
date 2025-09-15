@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { HiMail, HiPhone, HiLocationMarker } from "react-icons/hi"
-import Form from "./Form"
+import { motion } from "framer-motion";
+import { HiMail, HiPhone, HiLocationMarker } from "react-icons/hi";
+import Form from "./Form";
 
 const Contact = () => {
   return (
@@ -37,7 +37,8 @@ const Contact = () => {
             viewport={{ once: true }}
             className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed"
           >
-            Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
+            Ready to bring your ideas to life? Let's discuss your next project
+            and create something amazing together.
           </motion.p>
         </div>
 
@@ -53,10 +54,13 @@ const Contact = () => {
             >
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">Let's Connect</h3>
+                  <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">
+                    Let's Connect
+                  </h3>
                   <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                    I'm always interested in hearing about new projects and opportunities. Whether you have a question
-                    or just want to say hi, feel free to reach out!
+                    I'm always interested in hearing about new projects and
+                    opportunities. Whether you have a question or just want to
+                    say hi, feel free to reach out!
                   </p>
                 </div>
 
@@ -70,8 +74,12 @@ const Contact = () => {
                       <HiMail className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-lg text-foreground mb-1">Email</h4>
-                      <p className="text-muted-foreground text-lg">hello@developer.com</p>
+                      <h4 className="font-semibold text-lg text-foreground mb-1">
+                        Email
+                      </h4>
+                      <p className="text-muted-foreground text-lg">
+                        hello@developer.com
+                      </p>
                     </div>
                   </motion.div>
 
@@ -84,8 +92,12 @@ const Contact = () => {
                       <HiPhone className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-lg text-foreground mb-1">Phone</h4>
-                      <p className="text-muted-foreground text-lg">+1 (555) 123-4567</p>
+                      <h4 className="font-semibold text-lg text-foreground mb-1">
+                        Phone
+                      </h4>
+                      <p className="text-muted-foreground text-lg">
+                        +1 (555) 123-4567
+                      </p>
                     </div>
                   </motion.div>
 
@@ -98,8 +110,12 @@ const Contact = () => {
                       <HiLocationMarker className="w-8 h-8 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-lg text-foreground mb-1">Location</h4>
-                      <p className="text-muted-foreground text-lg">San Francisco, CA</p>
+                      <h4 className="font-semibold text-lg text-foreground mb-1">
+                        Location
+                      </h4>
+                      <p className="text-muted-foreground text-lg">
+                        San Francisco, CA
+                      </p>
                     </div>
                   </motion.div>
                 </div>
@@ -114,7 +130,7 @@ const Contact = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;
