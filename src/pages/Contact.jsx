@@ -41,7 +41,7 @@ function Contact() {
               <div className="space-y-6">
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-secondary-600 rounded-lg flex items-center justify-center">
-                    <HiMail className="w-6 h-6 text-white" />
+                    <HiMail className="w-6 h-6 text-black/85 dark:text-white" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Email</h3>
@@ -51,7 +51,7 @@ function Contact() {
 
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-secondary-600 rounded-lg flex items-center justify-center">
-                    <HiLocationMarker className="w-6 h-6 text-white" />
+                    <HiLocationMarker className="w-6 h-6 text-black/85 dark:text-white" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Location</h3>
@@ -61,7 +61,7 @@ function Contact() {
 
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-secondary-600 rounded-lg flex items-center justify-center">
-                    <HiClock className="w-6 h-6 text-white" />
+                    <HiClock className="w-6 h-6 text-black/85 dark:text-white" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">
@@ -80,19 +80,31 @@ function Contact() {
                 <div className="flex space-x-4">
                   <a
                     href="#"
-                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors cursor-fancy"
+                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center
+               text-cyan-500 dark:text-cyan-500
+               hover:bg-primary-500 hover:text-white
+               dark:hover:bg-primary-500 dark:hover:bg-black
+               transition-colors cursor-fancy"
                   >
                     <FaTwitter className="w-5 h-5" />
                   </a>
                   <a
                     href="#"
-                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors cursor-fancy"
+                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center
+               text-blue-600 dark:text-blue-600
+               hover:bg-primary-600 hover:text-white
+               dark:hover:bg-primary-600 dark:hover:bg-black
+               transition-colors cursor-fancy"
                   >
                     <FaLinkedin className="w-5 h-5" />
                   </a>
                   <a
                     href="#"
-                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center hover:bg-foreground hover:text-background transition-colors cursor-fancy"
+                    className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center
+               text-gray-500 dark:text-gray-500
+               hover:bg-foreground hover:text-background
+               dark:hover:bg-foreground dark:hover:bg-black
+               transition-colors cursor-fancy"
                   >
                     <FaGithub className="w-5 h-5" />
                   </a>

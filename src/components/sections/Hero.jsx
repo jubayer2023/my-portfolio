@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { HiChevronDown, HiDownload, HiMail, HiHand } from "react-icons/hi";
 import { Link } from "react-router-dom";
+import profile from "../../assets/profile.png";
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState("");
@@ -30,31 +31,34 @@ const Hero = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
         <div className="absolute inset-0 opacity-40 dark:opacity-20">
           <div
             className="absolute inset-0"
             style={{
               backgroundImage: `radial-gradient(circle at 25% 25%, rgba(100, 116, 139, 0.1) 0%, transparent 50%), 
-                             radial-gradient(circle at 75% 75%, rgba(71, 85, 105, 0.1) 0%, transparent 50%)`,
+                                radial-gradient(circle at 75% 75%, rgba(71, 85, 105, 0.1) 0%, transparent 50%)`,
             }}
           />
-          <img src="" alt="" />
         </div>
 
+        {/* Small Moving Glass Circle (same effect as big one) */}
         <motion.div
           animate={{
             x: [0, 100, 0],
             y: [0, -100, 0],
-            rotate: [0, 180, 360],
+            rotate: [0, 360],
           }}
           transition={{
             duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
+            repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 glass rounded-full animate-pulse-slow"
+          className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full glass animate-glow"
         />
+
+        {/* Big Moving Glass Circle */}
         <motion.div
           animate={{
             x: [0, -100, 0],
@@ -63,13 +67,20 @@ const Hero = () => {
           }}
           transition={{
             duration: 25,
-            repeat: Number.POSITIVE_INFINITY,
+            repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 glass rounded-full animate-glow"
-        />
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full glass animate-glow"
+        >
+          {/* <img
+            src={profile}
+            alt="profile"
+            className="w-full h-full object-cover"
+          /> */}
+        </motion.div>
       </div>
 
+      {/* Hero Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -77,6 +88,7 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="space-y-6 md:space-y-8"
         >
+          {/* Greeting */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +99,7 @@ const Hero = () => {
               animate={{ rotate: [0, 20, 0] }}
               transition={{
                 duration: 2,
-                repeat: Number.POSITIVE_INFINITY,
+                repeat: Infinity,
                 repeatDelay: 3,
               }}
             >
@@ -98,6 +110,7 @@ const Hero = () => {
             </p>
           </motion.div>
 
+          {/* Name */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -107,6 +120,7 @@ const Hero = () => {
             Md. Jubayer Sarker
           </motion.h1>
 
+          {/* Typing Profession */}
           <div className="h-12 md:h-16 flex items-center justify-center">
             <motion.h2
               initial={{ opacity: 0 }}
@@ -117,7 +131,7 @@ const Hero = () => {
               {displayText}
               <motion.span
                 animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY }}
+                transition={{ duration: 1, repeat: Infinity }}
                 className="text-slate-600 dark:text-slate-400"
               >
                 |
@@ -125,6 +139,7 @@ const Hero = () => {
             </motion.h2>
           </div>
 
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -135,6 +150,7 @@ const Hero = () => {
             technologies and bringing creative ideas to life through code.
           </motion.p>
 
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -161,6 +177,7 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
+        {/* Scroll Down Button */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -169,9 +186,9 @@ const Hero = () => {
         >
           <button
             onClick={scrollToNext}
-            className="relative px-4 py-2 rounded-full flex flex-col items-center space-y-1 text-slate-800 font-bold dark:text-slate-300 bg-white/20 dark:bg-slate-800/5 border border-slate-400/95 dark:border-slate-400/95 hover:bg-white/95 dark:hover:bg-slate-800/90 hover:border-transparent transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl "
+            className="relative px-4 py-2 rounded-full flex flex-col items-center space-y-1 text-slate-800 font-bold dark:text-slate-300 bg-white/20 dark:bg-slate-800/5 border border-slate-400/95 dark:border-slate-400/95 hover:bg-white/95 dark:hover:bg-slate-800/90 hover:border-transparent transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
           >
-            <span className="text-xs ">Scroll Down</span>
+            <span className="text-xs">Scroll Down</span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{

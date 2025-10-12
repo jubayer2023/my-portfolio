@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import limonsDataImage from "../../src/assets/limons data.png";
 import bengaliPlaterImage from "../../src/assets/bengali plater.png";
 import bloodDonationImage from "../../src/assets/blood donation2.png";
+import brandshopImage from "../../src/assets/brand-shop.png";
 const allProjects = [
   {
     title: "Blood Donation Site",
@@ -62,7 +63,7 @@ const allProjects = [
     title: "BrandShop",
     description:
       "A full-stack brand shop web application where users can explore products, register/login with Firebase authentication, and add or manage items securely. Features include private routes, CRUD operations with MongoDB, and deployment on Firebase (client) and Vercel (server).",
-    image: "/placeholder.svg?height=300&width=500", // replace with your project screenshot
+    image: brandshopImage, // replace with your project screenshot
     technologies: [
       "React",
       "Firebase",
@@ -73,7 +74,7 @@ const allProjects = [
     ],
     liveUrl: "https://brandshop-auth-project.web.app/addProduct",
     codeUrl: "https://github.com/jubayer2023/assignment-10-client",
-    featured: true,
+    featured: false,
   },
 ];
 

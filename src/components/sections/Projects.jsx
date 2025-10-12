@@ -1,40 +1,121 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Link } from "react-router-dom"
-import ProjectCard from "./ProjectCard"
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import ProjectCard from "./ProjectCard";
+
+import limonsDataImage from "../../../src/assets/limons data.png";
+import bengaliPlaterImage from "../../../src/assets/bengali plater.png";
+import bloodDonationImage from "../../../src/assets/blood donation2.png";
+import brandshopImage from "../../../src/assets/brand-shop.png";
+const allProjects = [
+  {
+    title: "Blood Donation Site",
+    description:
+      "A full-stack blood donation management system where users can register as donors, request blood, and manage donations. Includes authentication, secure backend, responsive design, and Firebase hosting.",
+    image: bloodDonationImage, // replace with your project screenshot
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    liveUrl: "https://blood-donation-site-6f47a.web.app",
+    codeUrl: "https://github.com/jubayer2023/blood-donation-site-client",
+    featured: true,
+  },
+  {
+    title: "Bengali Platter",
+    description:
+      "A full-stack restaurant management application where users can explore traditional Bengali dishes, order food, and manage their accounts. Includes authentication, CRUD operations with JWT, secure backend, and Firebase hosting.",
+    image: bengaliPlaterImage, // replace with a screenshot of your project
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+    ],
+    liveUrl: "https://assignment-11-41e91.web.app",
+    codeUrl: "https://github.com/jubayer2023/bengali-platter-client",
+    featured: true,
+  },
+  {
+    title: "Limon's Data Mastery",
+    description:
+      "A full-stack educational and template marketplace platform designed for data professionals. Admins and operators can manage blogs, posts, templates, and Excel course files, while general users can purchase templates, explore courses, and provide feedback. Features include a role-based dashboard, secure payments with Stripe & SSLCommerz sandbox, and seamless file handling for data-related learning.",
+    image: limonsDataImage, // replace with screenshot
+    technologies: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Stripe",
+      "SSLCommerz",
+      "Firebase",
+    ],
+    liveUrl: "https://limon-sdatamastery.web.app/template",
+    codeUrl: "https://github.com/jubayer2023/limon-s-data-mastery",
+    featured: true,
+  },
+  {
+    title: "BrandShop",
+    description:
+      "A full-stack brand shop web application where users can explore products, register/login with Firebase authentication, and add or manage items securely. Features include private routes, CRUD operations with MongoDB, and deployment on Firebase (client) and Vercel (server).",
+    image: brandshopImage, // replace with your project screenshot
+    technologies: [
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    liveUrl: "https://brandshop-auth-project.web.app/addProduct",
+    codeUrl: "https://github.com/jubayer2023/assignment-10-client",
+    featured: false,
+  },
+];
 
 const Projects = () => {
-  const featuredProjects = [
-    {
-      title: "E-Commerce Platform",
-      description: "Full-stack MERN application with user authentication, payment integration, and admin dashboard.",
-      image: "/placeholder.svg?height=300&width=500",
-      technologies: ["React", "Node.js", "MongoDB", "Express", "Stripe"],
-      liveUrl: "https://ecommerce-demo.vercel.app",
-      codeUrl: "https://github.com/username/ecommerce-platform",
-      featured: true,
-    },
-    {
-      title: "Task Management App",
-      description: "Collaborative project management tool with real-time updates and drag-and-drop functionality.",
-      image: "/placeholder.svg?height=300&width=500",
-      technologies: ["React", "Firebase", "Tailwind CSS", "React DnD"],
-      liveUrl: "https://taskmanager-demo.vercel.app",
-      codeUrl: "https://github.com/username/task-manager",
-      featured: true,
-    },
-    {
-      title: "Social Media Dashboard",
-      description: "Analytics dashboard for social media management with data visualization and scheduling.",
-      image: "/placeholder.svg?height=300&width=500",
-      technologies: ["React", "Node.js", "D3.js", "MongoDB"],
-      liveUrl: "https://social-dashboard-demo.vercel.app",
-      codeUrl: "https://github.com/username/social-dashboard",
-      featured: true,
-    },
-  ]
-
+  // const featuredProjects = [
+  //   {
+  //     title: "E-Commerce Platform",
+  //     description:
+  //       "Full-stack MERN application with user authentication, payment integration, and admin dashboard.",
+  //     image: "/placeholder.svg?height=300&width=500",
+  //     technologies: ["React", "Node.js", "MongoDB", "Express", "Stripe"],
+  //     liveUrl: "https://ecommerce-demo.vercel.app",
+  //     codeUrl: "https://github.com/username/ecommerce-platform",
+  //     featured: true,
+  //   },
+  //   {
+  //     title: "Task Management App",
+  //     description:
+  //       "Collaborative project management tool with real-time updates and drag-and-drop functionality.",
+  //     image: "/placeholder.svg?height=300&width=500",
+  //     technologies: ["React", "Firebase", "Tailwind CSS", "React DnD"],
+  //     liveUrl: "https://taskmanager-demo.vercel.app",
+  //     codeUrl: "https://github.com/username/task-manager",
+  //     featured: true,
+  //   },
+  //   {
+  //     title: "Social Media Dashboard",
+  //     description:
+  //       "Analytics dashboard for social media management with data visualization and scheduling.",
+  //     image: "/placeholder.svg?height=300&width=500",
+  //     technologies: ["React", "Node.js", "D3.js", "MongoDB"],
+  //     liveUrl: "https://social-dashboard-demo.vercel.app",
+  //     codeUrl: "https://github.com/username/social-dashboard",
+  //     featured: true,
+  //   },
+  // ];
+  const featuredProjects = allProjects.filter((project) => project.featured);
   return (
     <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden min-h-screen">
       {/* Background Elements */}
@@ -67,8 +148,8 @@ const Projects = () => {
             viewport={{ once: true }}
             className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed"
           >
-            Here are some of my recent projects that showcase my skills in full-stack development and modern web
-            technologies.
+            Here are some of my recent projects that showcase my skills in
+            full-stack development and modern web technologies.
           </motion.p>
         </div>
 
@@ -112,13 +193,18 @@ const Projects = () => {
               viewBox="0 0 24 24"
               whileHover={{ x: 5 }}
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </motion.svg>
           </Link>
         </motion.div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Projects
+export default Projects;
