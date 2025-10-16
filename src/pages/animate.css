@@ -1,0 +1,48 @@
+.card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    /* make sure gradient fully covers edges */
+    background: conic-gradient(from 0deg at 50% 50%,
+            #ff006e 0deg,
+            #f9c80e 72deg,
+            #3a86ff 144deg,
+            #00b4d8 216deg,
+            #06d6a0 288deg,
+            #ff006e 360deg);
+    animation: rotate 5s linear infinite;
+    z-index: 0;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    background-color: #0a0b0b;
+    inset: 2px;
+    border-radius: 15px;
+}
+
+
+
+.card-content {
+    color: whitesmoke;
+    font-weight: 600;
+    font-size: small;
+    z-index: 100;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

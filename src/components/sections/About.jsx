@@ -1,191 +1,147 @@
 "use client";
 
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectCoverflow } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import Button from "../ui/Button";
+
+import slide1 from "../../assets/slide-3.jpeg";
+import slide2 from "../../assets/slide-4.jpeg";
+import slide3 from "../../assets/slide-5.jpeg";
+
+const slides = [
+  {
+    icon: "🚀",
+    title: "Fast Development",
+    text: "Rapid prototyping and efficient coding.",
+    image: slide1,
+  },
+  {
+    icon: "💡",
+    title: "Creative Solutions",
+    text: "Innovative approaches to complex problems.",
+    image: slide2,
+  },
+  {
+    icon: "🎯",
+    title: "Goal-Oriented",
+    text: "Focused on delivering results that matter.",
+    image: slide3,
+  },
+];
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/40 via-blue-50/30 to-purple-50/40 dark:from-slate-900/40 dark:via-emerald-900/20 dark:to-blue-900/30">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-gradient-to-r from-emerald-400/20 to-blue-400/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-20 w-40 h-40 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-pulse-slow"></div>
-      </div>
+    <section className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/40 via-blue-50/30 to-purple-50/40 dark:from-slate-900/40 dark:via-emerald-900/20 dark:to-blue-900/30"></div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div data-aos="fade-right">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="glass-card hover-lift"
-            >
-              <div className="p-8 md:p-10">
-                <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-8">
-                  About Me
-                </h2>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 justify-items-center items-center">
+        {/* Left side Carousel */}
+        <div className="w-full max-w-md md:max-w-lg relative overflow-hidden rounded-2xl">
+          {/* Rotating Conic Gradient Border (like ::before) */}
+          <motion.div
+            className="absolute  rounded-2xl z-0"
+            style={{
+              background:
+                "conic-gradient(from 0deg at 50% 50%, #ff006e 0deg, #f9c80e 72deg, #3a86ff 144deg, #00b4d8 216deg, #06d6a0 288deg, #ff006e 360deg)",
+              // width: "50%",
+              // height: "150%",
+              inset: "5% -50% 5% -50% ",
+            }}
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
+          />
 
-                <div className="space-y-6 text-muted-foreground leading-relaxed">
-                  <p className="text-lg">
-                    I'm a passionate MERN Stack Frontend Developer with
-                    expertise in building modern, scalable web applications. My
-                    journey in web development started with a curiosity for
-                    creating interactive user experiences and has evolved into a
-                    comprehensive skill set spanning the entire development
-                    stack.
-                  </p>
+          {/* Inner Dark Layer (like ::after) */}
+          <div
+            className="absolute inset-0 rounded-2xl z-10"
+            style={{
+              inset: "2px",
+              backgroundColor: "#0a0b0b",
+              borderRadius: "16px",
+            }}
+          />
 
-                  <p>
-                    With proficiency in{" "}
-                    <strong className="text-foreground">MongoDB</strong>,{" "}
-                    <strong className="text-foreground">Express.js</strong>,
-                    <strong className="text-foreground"> React.js</strong>, and{" "}
-                    <strong className="text-foreground">Node.js</strong>, I
-                    create full-stack solutions that are both powerful and
-                    user-friendly. I also leverage modern tools like
-                    <strong className="text-foreground"> Firebase</strong> for
-                    backend services,{" "}
-                    <strong className="text-foreground">Tailwind CSS</strong>{" "}
-                    for responsive design, and have a solid foundation in{" "}
-                    <strong className="text-foreground">JavaScript</strong>,
-                    <strong className="text-foreground"> CSS3</strong>, and{" "}
-                    <strong className="text-foreground">HTML5</strong>.
-                  </p>
+          {/* Glass Card Content */}
+          <div className="relative z-20 w-full p-6 md:p-10 flex flex-col justify-between">
+            {/* Fixed Heading */}
+            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-6">
+              About Me
+            </h2>
 
-                  <p>
-                    I believe in writing clean, maintainable code and staying
-                    up-to-date with the latest industry trends and best
-                    practices. My goal is to create digital experiences that not
-                    only look great but also provide exceptional functionality
-                    and performance.
-                  </p>
-                </div>
+            {/* Sliding Text */}
+            <div className="h-32 md:h-32 mb-4">
+              <Swiper
+                spaceBetween={20}
+                modules={[Autoplay]}
+                autoplay={{ delay: 4000, disableOnInteraction: false }}
+                loop={true}
+              >
+                {slides.map((slide, idx) => (
+                  <SwiperSlide key={idx}>
+                    <div className="flex items-center space-x-4 h-full">
+                      <div className="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <span className="text-2xl">{slide.icon}</span>
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-lg text-foreground">
+                          {slide.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {slide.text}
+                        </p>
+                      </div>
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
-                  viewport={{ once: true }}
-                  className="mt-8"
-                >
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    {[
-                      "Problem Solving",
-                      "Team Collaboration",
-                      "Continuous Learning",
-                      "User-Centric Design",
-                    ].map((trait, index) => (
-                      <motion.span
-                        key={trait}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 }}
-                        viewport={{ once: true }}
-                        className="glass px-4 py-2 bg-gradient-to-r from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 text-primary dark:text-primary-300 rounded-full text-sm font-medium hover-lift"
-                      >
-                        {trait}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                    viewport={{ once: true }}
-                  >
-                    <Link to="/about">
-                      <Button
-                        variant="primary"
-                        size="md"
-                        className="group bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white shadow-lg hover:shadow-xl transition-all duration-300"
-                      >
-                        Learn More About Me
-                        <motion.span
-                          className="ml-2 inline-block"
-                          animate={{ x: [0, 4, 0] }}
-                          transition={{
-                            duration: 1.5,
-                            repeat: Number.POSITIVE_INFINITY,
-                            ease: "easeInOut",
-                          }}
-                        >
-                          →
-                        </motion.span>
-                      </Button>
-                    </Link>
-                  </motion.div>
-                </motion.div>
-              </div>
-            </motion.div>
+            {/* Fixed Button */}
+            <div>
+              <button className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white px-6 py-2 rounded-lg shadow-lg transition-all duration-300">
+                Learn More
+              </button>
+            </div>
           </div>
+        </div>
 
-          <div data-aos="fade-left">
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="glass-card hover-lift relative z-10 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 dark:from-primary/20 dark:via-secondary/20 dark:to-accent/20"></div>
-                <div className="relative z-10 p-8 md:p-10">
-                  <div className="space-y-8">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg">
-                        <span className="text-2xl">🚀</span>
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-lg text-foreground">
-                          Fast Development
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                          Rapid prototyping and efficient coding
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-4">
-                      <div className="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center shadow-lg">
-                        <span className="text-2xl">💡</span>
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-lg text-foreground">
-                          Creative Solutions
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                          Innovative approaches to complex problems
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-4">
-                      <div className="w-14 h-14 bg-gradient-to-br from-accent to-primary rounded-xl flex items-center justify-center shadow-lg">
-                        <span className="text-2xl">🎯</span>
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-lg text-foreground">
-                          Goal-Oriented
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                          Focused on delivering results that matter
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+        {/* Right Image Carousel */}
+        <div className="w-full max-w-md md:max-w-lg">
+          <Swiper
+            effect="coverflow"
+            grabCursor={true}
+            centeredSlides={true}
+            slidesPerView="auto"
+            coverflowEffect={{
+              rotate: 50,
+              stretch: 0,
+              depth: 150,
+              modifier: 1,
+              slideShadows: true,
+            }}
+            loop={true}
+            autoplay={{ delay: 4000, disableOnInteraction: false }}
+            modules={[Autoplay, EffectCoverflow]}
+            className="h-64 md:h-72 lg:h-80"
+          >
+            {slides.map((slide, idx) => (
+              <SwiperSlide key={idx} className="w-64 sm:w-72 md:w-80 lg:w-96">
+                <div className="relative w-full h-64 md:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-xl">
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 rounded-2xl"></div>
                 </div>
-              </div>
-
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-full blur-xl animate-pulse-slow"></div>
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-r from-secondary/30 to-accent/30 rounded-full blur-xl animate-float"></div>
-            </motion.div>
-          </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </section>
